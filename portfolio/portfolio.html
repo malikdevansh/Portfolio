@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Renewable Energy Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Animated gradient background */
+            background: linear-gradient(-45deg, #f0f9ff, #e0f2fe, #f0f9ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Style for the active navigation link */
+        .nav-link.active {
+            background-color: #3b82f6; /* bg-blue-600 */
+            color: #ffffff; /* text-white */
+            font-weight: 600;
+        }
+        
+        .nav-link {
+            /* Added transform to transition */
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        /* Added hover and active animations for nav links */
+        .nav-link:hover:not(.active) {
+            transform: scale(1.05);
+        }
+        .nav-link:active {
+            transform: scale(0.98);
+        }
+
+        /* Hide all content sections by default */
+        .content-section {
+            display: none;
+        }
+
+        /* Show the active content section */
+        .content-section.active {
+            display: block;
+            /* Add a subtle fade-in animation */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Add hover effect for project cards */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); /* shadow-lg */
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50"> <!-- Updated background class -->
+
+    <!-- Top Navigation Bar -->
+    <nav class="w-full bg-white shadow-md fixed top-0 left-0 right-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Title -->
+                <div class="flex-shrink-0 flex items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold text-blue-700">My Portfolio</h1>
+                        <p class="text-sm text-gray-600 -mt-1">Clean And Green Energy</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex md:space-x-2" id="navigation-menu">
+                    <a href="#home" class="nav-link flex items-center px-3 py-2 rounded-md text-gray-700 hover:bg-gray-200 active">
+                        <span class="mr-2">🏠</span> Home
+                    </a>
+                    <a href="#activity-1" class="nav-link flex items-center px-3 py-2 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-2">☀️</span> Activity 1
+                    </a>
+                    <a href="#activity-2" class="nav-link flex items-center px-3 py-2 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-2">🌡️</span> Activity 2
+                    </a>
+                    <a href="#activity-3" class="nav-link flex items-center px-3 py-2 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-2">💨</span> Activity 3
+                    </a>
+                    <a href="#contact" class="nav-link flex items-center px-3 py-2 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-2">📞</span> Contact
+                    </a>
+                    <a href="#profile" class="nav-link flex items-center px-3 py-2 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-2">👤</span> Profile
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Hamburger Icon -->
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg pb-4">
+            <ul class="flex flex-col space-y-1 px-2 pt-2 pb-3">
+                <li>
+                    <a href="#home" class="nav-link flex items-center px-4 py-3 rounded-md text-gray-700 hover:bg-gray-200 active">
+                        <span class="mr-3">🏠</span> Home
+                    </a>
+                </li>
+                <li>
+                    <a href="#activity-1" class="nav-link flex items-center px-4 py-3 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-3">☀️</span> Activity 1
+                    </a>
+                </li>
+                <li>
+                    <a href="#activity-2" class="nav-link flex items-center px-4 py-3 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-3">🌡️</span> Activity 2
+                    </a>
+                </li>
+                <li>
+                    <a href="#activity-3" class="nav-link flex items-center px-4 py-3 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-3">💨</span> Activity 3
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact" class="nav-link flex items-center px-4 py-3 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-3">📞</span> Contact
+                    </a>
+                </li>
+                <li>
+                    <a href="#profile" class="nav-link flex items-center px-4 py-3 rounded-md text-gray-700 hover:bg-gray-200">
+                        <span class="mr-3">👤</span> Profile
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <!-- Added mt-16 to offset the fixed 4rem (h-16) navbar -->
+    <main class="flex-1 p-6 md:p-12 mt-16">
+        
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="bg-white p-8 rounded-xl shadow-md project-card"> <!-- Added project-card -->
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Welcome to My Project Portfolio</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    This website presents my design projects for the clean and green energy course. Please use the navigation menu on the left to view each activity.
+                </p> <!-- Fixed a typo here: was </d> -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-800 p-4 rounded-md">
+                    <p><strong>Course Project:</strong> Clean And Green Energy</p>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 1 Section -->
+        <section id="activity-1" class="content-section">
+            <!-- Added project-card class for hover effect -->
+            <div class="bg-white p-8 rounded-xl shadow-md project-card">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Activity 1: 5 kW Rooftop Solar PV System (Hybrid)</h2>
+                
+                <h3 class="text-2xl font-semibold text-gray-700 mb-4">Block Diagram</h3>
+                <div class="w-full bg-gray-50 p-6 rounded-lg border border-gray-200 overflow-x-auto">
+                    <!-- SVG Block Diagram with Accessibility -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" class="w-full max-w-3xl mx-auto" role="img" aria-labelledby="svg1-title svg1-desc">
+                        <title id="svg1-title">Hybrid Solar PV System Diagram</title>
+                        <desc id="svg1-desc">A block diagram showing a 5kW hybrid solar PV system. It shows energy flowing from a PV array to a hybrid inverter, which connects to the utility grid, a battery, and the AC load panel for the house.</desc>
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280" />
+                            </marker>
+                        </defs>
+                        <!-- Solar Panel -->
+                        <rect x="20" y="160" width="160" height="80" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="100" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#0369a1">PV Array (5 kW)</text>
+                        
+                        <!-- Arrow to Inverter -->
+                        <line x1="180" y1="200" x2="250" y2="200" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="215" y="190" font-size="12" fill="#4b5563">DC Power</text>
+
+                        <!-- Hybrid Inverter -->
+                        <rect x="250" y="160" width="160" height="80" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="330" y="195" font-size="14" font-weight="600" text-anchor="middle" fill="#a16207">Hybrid Inverter</text>
+                        <text x="330" y="215" font-size="12" text-anchor="middle" fill="#a16207">(DC/AC)</text>
+
+                        <!-- Arrow to AC Load Panel -->
+                        <line x1="410" y1="200" x2="480" y2="200" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="445" y="190" font-size="12" fill="#4b5563">AC Power</text>
+
+                        <!-- AC Load Panel -->
+                        <rect x="480" y="160" width="160" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                        <text x="560" y="205" font-size="14" font-weight="600" text-anchor="middle" fill="#15803d">AC Load Panel</text>
+
+                        <!-- Arrow to House Loads -->
+                        <line x1="640" y1="200" x2="710" y2="200" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="745" y="205" font-size="14" font-weight="600" text-anchor="middle">House Loads</text>
+
+                        <!-- Bi-directional line to Battery -->
+                        <line x1="330" y1="240" x2="330" y2="310" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        <text x="340" y="280" font-size="12" fill="#4b5563">DC Charge/</text>
+                        <text x="340" y="295" font-size="12" fill="#4b5563">Discharge</text>
+                        
+                        <!-- Battery Bank -->
+                        <rect x="250" y="310" width="160" height="80" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                        <text x="330" y="355" font-size="14" font-weight="600" text-anchor="middle" fill="#b91c1c">Battery Storage</text>
+                        
+                        <!-- Bi-directional line to Grid -->
+                        <line x1="330" y1="160" x2="330" y2="30" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+                        <text x="340" y="90" font-size="12" fill="#4b5563">AC Import/</text>
+                        <text x="340" y="105" font-size="12" fill="#4b5563">Export</text>
+
+                        <!-- Grid -->
+                        <rect x="250" y="30" width="160" height="50" rx="8" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+                        <text x="330" y="60" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2937">Utility Grid</text>
+                    </svg>
+                </div>
+
+                <h3 class="text-2xl font-semibold text-gray-700 mt-8 mb-4">Explanation</h3>
+                <div class="prose max-w-none text-gray-700">
+                    <p>This design illustrates a grid-tied solar PV system with energy storage, commonly known as a hybrid system. It offers the benefits of both grid-connection and off-grid backup.</p>
+                    <p><strong>Source of Energy:</strong> The primary energy source is solar irradiance (sunlight). Rooftop-mounted photovoltaic (PV) panels capture this light.</p>
+                    <p><strong>Conversion Process:</strong> The PV panels convert sunlight directly into Direct Current (DC) electricity via the photovoltaic effect. This DC power flows to a hybrid inverter, which is the system's brain. The inverter converts the DC power into Alternating Current (AC) power, making it compatible with household appliances. It intelligently manages the energy flow: first, it powers the home's active loads. If there is excess solar power, it uses it to charge the DC battery bank. Once the batteries are full, any remaining surplus power is exported to the utility grid, potentially earning credits.</p>
+                    <p><strong>Output/Utilization:</strong> The system provides three outputs: AC electricity for direct use in the house, stored energy in batteries for use during power outages or at night, and surplus AC power exported to the grid.</p>
+                    <p><strong>Real-world Application Relevance:</strong> This is an increasingly popular solution for modern homes. It provides significant reductions in electricity bills by prioritizing self-consumption of solar energy. Furthermore, the battery storage component offers crucial energy security, keeping critical loads like lights and refrigerators running during grid failures. It represents a key step towards residential energy independence and a more resilient, decentralized power grid.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 2 Section -->
+        <section id="activity-2" class="content-section">
+            <!-- Added project-card class for hover effect -->
+            <div class="bg-white p-8 rounded-xl shadow-md project-card">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Activity 2: Solar Water Heating System (2000 L/day)</h2>
+                
+                <h3 class="text-2xl font-semibold text-gray-700 mb-4">Block Diagram</h3>
+                <div class="w-full bg-gray-50 p-6 rounded-lg border border-gray-200 overflow-x-auto">
+                    <!-- SVG Block Diagram with Accessibility -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" class="w-full max-w-3xl mx-auto" role="img" aria-labelledby="svg2-title svg2-desc">
+                        <title id="svg2-title">Solar Water Heating System Diagram</title>
+                        <desc id="svg2-desc">A block diagram of an indirect solar water heating system. A cold water supply feeds an insulated tank. A separate fluid loop is pumped from the tank, heated by a solar thermal collector, and returns to a heat exchanger inside the tank to heat the water. Hot water is then supplied to the hostel.</desc>
+                        <defs>
+                            <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6" />
+                            </marker>
+                            <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444" />
+                            </marker>
+                        </defs>
+                        
+                        <!-- Cold Water Supply -->
+                        <rect x="20" y="30" width="160" height="50" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="100" y="60" font-size="14" font-weight="600" text-anchor="middle" fill="#0369a1">Cold Water Supply</text>
+                        <line x1="100" y1="80" x2="100" y2="150" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+                        <!-- Storage Tank -->
+                        <rect x="30" y="150" width="140" height="200" rx="8" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+                        <text x="100" y="240" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2937">Insulated Tank</text>
+                        <text x="100" y="260" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2937">(2000 Liters)</text>
+                        <!-- Heat Exchanger -->
+                        <rect x="50" y="280" width="100" height="60" rx="4" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4"/>
+                        <text x="100" y="315" font-size="12" text-anchor="middle" fill="#a16207">Heat Exchanger</text>
+
+                        <!-- Hot Water Outlet -->
+                        <line x1="170" y1="180" x2="250" y2="180" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+                        <text x="310" y="185" font-size="14" font-weight="600" text-anchor="middle">Hostel Hot Water</text>
+                        
+                        <!-- Tank to Pump -->
+                        <line x1="100" y1="350" x2="100" y2="370" stroke="#3b82f6" stroke-width="2"/>
+                        <line x1="100" y1="370" x2="400" y2="370" stroke="#3b82f6" stroke-width="2"/>
+                        <line x1="400" y1="370" x2="400" y2="350" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                        <text x="250" y="385" font-size="12" fill="#3b82f6">Cold Fluid Loop</text>
+
+                        <!-- Pump -->
+                        <rect x="360" y="270" width="80" height="80" rx="40" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+                        <text x="400" y="315" font-size="14" font-weight="600" text-anchor="middle" fill="#581c87">Pump</text>
+
+                        <!-- Pump to Collector -->
+                        <line x1="400" y1="270" x2="400" y2="150" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                        
+                        <!-- Solar Collector -->
+                        <rect x="320" y="30" width="160" height="120" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="400" y="80" font-size="14" font-weight="600" text-anchor="middle" fill="#0369a1">Solar Thermal</text>
+                        <text x="400" y="100" font-size="14" font-weight="600" text-anchor="middle" fill="#0369a1">Collector Array</text>
+                        <path d="M 330 40 L 470 40 L 460 140 L 320 140 Z" fill="none" stroke="#0284c7" stroke-width="1"/>
+                        
+                        <!-- Collector to Tank -->
+                        <line x1="380" y1="150" x2="380" y2="270" stroke="#ef4444" stroke-width="2"/>
+                        <line x1="380" y1="270" x2="120" y2="270" stroke="#ef4444" stroke-width="2"/>
+                        <line x1="120" y1="270" x2="120" y2="290" stroke="#ef4444" stroke-width="2" marker-end="url(#arrow-red)"/>
+                        <text x="250" y="255" font-size="12" fill="#ef4444">Hot Fluid Loop</text>
+                    </svg>
+                </div>
+
+                <h3 class="text-2xl font-semibold text-gray-700 mt-8 mb-4">Explanation</h3>
+                <div class="prose max-w-none text-gray-700">
+                    <p>This diagram shows a large-scale solar water heating system suitable for a university hostel, designed as an 'indirect' or 'closed-loop' forced circulation system. This is ideal for large demands and climates where freezing can occur.</p>
+                    <p><strong>Source of Energy:</strong> The system harnesses solar thermal energy (heat from sunlight), which is distinct from the photovoltaic effect used for electricity.</p>
+                    <p><strong>Conversion Process:</strong> A large array of solar thermal collectors (either Flat Plate or Evacuated Tube) is mounted on the roof. A special heat-transfer fluid (like a water-glycol mix) is pumped through these collectors. As the fluid passes through, it absorbs the sun's heat, becoming very hot. This hot fluid is then pumped down to a heat exchanger (a coil of pipe) inside a large, heavily insulated 2000-liter storage tank. The heat from the fluid transfers through the coil walls into the hostel's cold water supply, heating it up without the two fluids ever mixing. The now-cooler transfer fluid is pumped back to the collectors to be reheated, completing the loop.</p>
+                    <p><strong>Output/Utilization:</strong> The output is 2000 liters of hot water per day, stored in the insulated tank, ready for use in the hostel's bathrooms and kitchens. An auxiliary electric or gas heater may be included to boost the temperature on days with very low sun.</p>
+                    <p><strong>Real-world Application Relevance:</strong> This system is highly effective for any facility with a large, consistent demand for hot water, such as hostels, hotels, hospitals, and industrial canteens. It drastically cuts operational costs by displacing expensive electricity or natural gas. The payback period is often very short, and it's a simple, durable technology that significantly reduces a building's carbon footprint.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 3 Section -->
+        <section id="activity-3" class="content-section">
+            <!-- Added project-card class for hover effect -->
+            <div class="bg-white p-8 rounded-xl shadow-md project-card">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Activity 3: Hybrid Renewable System (Solar + Wind)</h2>
+                
+                <h3 class="text-2xl font-semibold text-gray-700 mb-4">Block Diagram</h3>
+                <div class="w-full bg-gray-50 p-6 rounded-lg border border-gray-200 overflow-x-auto">
+                    <!-- SVG Block Diagram with Accessibility -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" class="w-full max-w-3xl mx-auto" role="img" aria-labelledby="svg3-title svg3-desc">
+                        <title id="svg3-title">Hybrid Solar and Wind System Diagram</title>
+                        <desc id="svg3-desc">A block diagram of an off-grid hybrid power system. A PV array and a wind turbine feed power through their respective controllers to a common DC bus. This bus charges a battery bank and supplies power to an inverter, which converts it to AC for a rural health clinic.</desc>
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280" />
+                            </marker>
+                        </defs>
+                        <!-- Solar Panel -->
+                        <rect x="20" y="30" width="160" height="80" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="100" y="75" font-size="14" font-weight="600" text-anchor="middle" fill="#0369a1">PV Array</text>
+                        <line x1="100" y1="110" x2="100" y2="150" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+                        
+                        <!-- Wind Turbine -->
+                        <rect x="220" y="30" width="160" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                        <text x="300" y="75" font-size="14" font-weight="600" text-anchor="middle" fill="#15803d">Wind Turbine</text>
+                        <line x1="300" y1="110" x2="300" y2="150" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+                        <!-- Solar Controller -->
+                        <rect x="20" y="150" width="160" height="50" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="100" y="180" font-size="14" font-weight="600" text-anchor="middle" fill="#a16207">Solar Controller</text>
+                        <line x1="100" y1="200" x2="100" y2="240" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+                        <!-- Wind Controller -->
+                        <rect x="220" y="150" width="160" height="50" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="300" y="180" font-size="14" font-weight="600" text-anchor="middle" fill="#a16207">Wind Controller</text>
+                        <line x1="300" y1="200" x2="300" y2="240" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+                        <!-- Common DC Bus -->
+                        <rect x="10" y="240" width="380" height="50" rx="8" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+                        <text x="200" y="270" font-size="14" font-weight="600" text-anchor="middle" fill="#1f2937">Common DC Bus</text>
+
+                        <!-- Line to Battery -->
+                        <line x1="200" y1="290" x2="200" y2="330" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+                        <!-- Battery Bank -->
+                        <rect x="120" y="330" width="160" height="80" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                        <text x="200" y="375" font-size="14" font-weight="600" text-anchor="middle" fill="#b91c1c">Battery Bank</text>
+                        
+                        <!-- Line to Inverter -->
+                        <line x1="390" y1="265" x2="590" y2="265" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="485" y="255" font-size="12" fill="#4b5563">DC Power</text>
+                        
+                        <!-- Inverter -->
+                        <rect x="590" y="225" width="160" height="80" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+                        <text x="670" y="255" font-size="14" font-weight="600" text-anchor="middle" fill="#581c87">Inverter</text>
+                        <text x="670" y="275" font-size="12" text-anchor="middle" fill="#581c87">(DC to AC)</text>
+
+                        <!-- Line to Loads -->
+                        <line x1="670" y1="225" x2="670" y2="150" stroke="#6b7280" stroke-width="2" marker-end="url(#arrow)"/>
+                        <text x="680" y="185" font-size="12" fill="#4b5563">AC Power</text>
+                        
+                        <!-- Clinic Loads -->
+                        <rect x="590" y="70" width="160" height="80" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="670" y="100" font-size="14" font-weight="600" text-anchor="middle" fill="#0369a1">Rural Health Clinic</text>
+                        <text x="670" y="120" font-size="12" text-anchor="middle" fill="#0369a1">(AC Loads)</text>
+                    </svg>
+                </div>
+
+                <h3 class="text-2xl font-semibold text-gray-700 mt-8 mb-4">Explanation</h3>
+                <div class="prose max-w-none text-gray-700">
+                    <p>This architecture outlines an off-grid hybrid renewable energy system designed to provide reliable, 24/7 power to a rural health clinic, an application where electricity failure is not an option.</p>
+                    <p><strong>Source of Energy:</strong> The system uses two complementary sources: solar irradiance (sunlight) and kinetic energy from wind. Combining sources increases system reliability, as wind may be available when the sun is not (e.g., at night or during storms).</p>
+                    <p><strong>Conversion Process:</strong> The PV array converts sunlight into DC electricity. Simultaneously, the wind turbine converts wind's kinetic energy into mechanical energy, spinning a generator to produce AC electricity, which is immediately rectified into DC. Both sources are channeled through their own dedicated charge controllers. These controllers regulate the voltage and current to safely charge a central battery bank and prevent overcharging. All power—from solar, wind, and the battery—is aggregated at a common DC bus. An inverter then draws this stable DC power from the bus (or batteries) and converts it into high-quality AC power.</p>
+                    <p><strong>Output/Utilization:</strong> The primary output is stable, 24/7 AC electricity, which is fed to the clinic's AC load panel. This powers all critical infrastructure, such as vaccine refrigerators, medical diagnostic equipment, lighting for nighttime emergencies, and communication devices.</p>
+                    <p><strong>Real-world Application Relevance:</strong> For a rural health clinic located beyond the reach of a stable electrical grid, this system is a lifeline. It ensures that vaccines can be stored at correct temperatures, life-saving medical procedures can be performed at any time, and the clinic remains operational. The hybrid nature provides redundancy, making it far more reliable than a single-source system and eliminating the reliance on costly, noisy, and high-maintenance diesel generators.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Contact Section -->
+        <section id="contact" class="content-section">
+            <div class="bg-white p-8 rounded-xl shadow-md project-card">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Contact Me</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Interested in my work or have any questions? Feel free to reach out using the form below!
+                </p>
+                <!-- Simple Contact Form -->
+                <form action="#" method="POST" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" name="name" id="name" autocomplete="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-3" placeholder="Your Name">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" name="email" id="email" autocomplete="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-3" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                        <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-3" placeholder="Your message..."></textarea>
+                    </div>
+                    <div>
+                        <!-- Added transform and active/hover classes for animation -->
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out transform hover:scale-[1.02] active:scale-[0.98]">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- New Profile Section -->
+        <section id="profile" class="content-section">
+            <div class="bg-white p-8 rounded-xl shadow-md project-card">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">User Credentials</h2>
+                <div class="space-y-4 text-lg text-gray-700">
+                    <p><strong>Name:</strong> DEVANSH MALIK</p>
+                    <p><strong>Registration No:</strong> RA2311003010750</p>
+                    <p><strong>Department:</strong> CTECH</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // JavaScript for single-page navigation and mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = mobileMenu.querySelectorAll('.nav-link');
+
+            // Function to handle navigation
+            function navigateTo(hash) {
+                // Deactivate all sections
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Deactivate all links (both desktop and mobile)
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                // Activate the target section
+                const targetSection = document.querySelector(hash);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+
+                    // --- Added for Smooth Scroll ---
+                    // Get navbar height to offset scroll
+                    const navbar = document.querySelector('nav');
+                    const navbarHeight = navbar ? navbar.offsetHeight : 0;
+                    // Calculate target position
+                    // getBoundingClientRect().top = position relative to viewport
+                    // window.pageYOffset = current scroll position
+                    // - navbarHeight - 24 = offset for fixed nav and 24px padding
+                    const sectionTop = targetSection.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 24; 
+
+                    // Scroll smoothly to the target position
+                    window.scrollTo({
+                        top: sectionTop,
+                        behavior: 'smooth'
+                    });
+                    // --- End of Smooth Scroll ---
+                }
+
+                // Activate the target links (both desktop and mobile)
+                const targetLinks = document.querySelectorAll(`a[href="${hash}"]`);
+                targetLinks.forEach(link => {
+                    if (link) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // Close mobile menu after navigation
+                mobileMenu.classList.add('hidden');
+            }
+
+            // --- Mobile Menu Toggle ---
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Navigation Event Listeners ---
+            function addNavListener(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault(); // Prevent default anchor jump
+                    const hash = this.getAttribute('href');
+                    
+                    // Update URL hash for bookmarking
+                    if (history.pushState) {
+                        history.pushState(null, null, hash);
+                    } else {
+                        window.location.hash = hash;
+                    }
+                    
+                    navigateTo(hash);
+                });
+            }
+
+            // Add listeners to desktop links
+            document.querySelectorAll('#navigation-menu .nav-link').forEach(addNavListener);
+            
+            // Add listeners to mobile links
+            mobileNavLinks.forEach(addNavListener);
+
+
+            // --- Handle Back/Forward Browser Navigation ---
+            window.addEventListener('popstate', () => {
+                if (window.location.hash) {
+                    navigateTo(window.location.hash);
+                } else {
+                    navigateTo('#home');
+                }
+            });
+
+            // --- Set Initial Page on Load ---
+            if (window.location.hash) {
+                navigateTo(window.location.hash);
+            } else {
+                // Show home by default
+                navigateTo('#home');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
+
+
+
